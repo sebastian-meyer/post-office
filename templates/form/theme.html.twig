@@ -1,0 +1,16 @@
+{#
+    Application form theme, applied on top of bootstrap_5_layout.html.twig (see config/packages/twig.yaml).
+#}
+{% use 'bootstrap_5_layout.html.twig' %}
+
+{# Password fields get a button to show/hide the password (see assets/controllers/password_visibility_controller.js). #}
+{%- block password_widget -%}
+    <div class="input-group" data-controller="password-visibility">
+        {%- set attr = attr|merge({'data-password-visibility-target': 'input'}) -%}
+        {{- parent() -}}
+        <button type="button" class="btn btn-outline-secondary" aria-pressed="false" aria-label="{{ 'showPassword'|trans({}, 'messages') }}" title="{{ 'showPassword'|trans({}, 'messages') }}" aria-controls="{{ id }}" data-password-visibility-target="button" data-action="password-visibility#toggle">
+            {{- ux_icon('mdi:eye', {'data-password-visibility-target': 'show', 'aria-hidden': 'true'}) -}}
+            {{- ux_icon('mdi:eye-off', {'data-password-visibility-target': 'hide', 'aria-hidden': 'true', class: 'd-none'}) -}}
+        </button>
+    </div>
+{%- endblock password_widget -%}

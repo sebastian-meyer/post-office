@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c434a8c687f4d1ede95da3d8104b85f7",
+    "content-hash": "fed68502e6e852ded9a8609c291460a0",
     "packages": [
         {
             "name": "composer/semver",
@@ -10621,7 +10621,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T10:31:11+00:00"
+            "time": "2026-11-19T10:31:11+00:00",
+            "published-time": "2026-11-19T10:31:27+00:00"
         },
         {
             "name": "phpstan/phpstan-doctrine",
@@ -14338,12 +14339,14 @@
     "platform": {
         "php": ">=8.4",
         "ext-ctype": "*",
+        "ext-filter": "*",
         "ext-iconv": "*",
-        "ext-intl": "*"
+        "ext-intl": "*",
+        "ext-sodium": "*"
     },
     "platform-dev": {},
     "platform-overrides": {
         "php": "8.4.3"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
