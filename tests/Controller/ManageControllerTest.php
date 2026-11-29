@@ -87,6 +87,8 @@ final class ManageControllerTest extends WebTestCase
     {
         $crawler = $this->get($this->data->alice, '/manage/domain/example.com/new/mailbox');
         self::assertSelectorNotExists('select[name="mailbox[domain]"]');
+        self::assertSelectorExists('[data-controller="password-visibility"] input[type="password"][name="mailbox[plainPassword]"]');
+        self::assertSelectorExists('[data-controller="password-visibility"] button[data-action="password-visibility#toggle"]');
 
         $form = $crawler->selectButton('Save')->form([
             'mailbox[username]' => 'erin',
@@ -161,6 +163,7 @@ final class ManageControllerTest extends WebTestCase
         self::assertSelectorExists('input[name="mailbox[plainPassword]"]');
         $this->get($this->data->admin, '/manage/account/' . $this->data->bob->id);
         self::assertSelectorExists('input[name="mailbox[plainPassword]"]');
+        self::assertSelectorExists('[data-controller="password-visibility"] input[name="mailbox[plainPassword]"]');
     }
 
     public function testOwnMailboxCannotBeDisabledOrDeleted(): void
@@ -254,6 +257,7 @@ final class ManageControllerTest extends WebTestCase
     public function testCreateAndEditSendOnlyAddress(): void
     {
         $crawler = $this->get($this->data->alice, '/manage/domain/example.com/new/sendonly');
+        self::assertSelectorExists('[data-controller="password-visibility"] input[type="password"][name="send_only[plainPassword]"]');
         $this->client->submit($crawler->selectButton('Save')->form([
             'send_only[username]' => 'newsletter',
             'send_only[plainPassword]' => 'correct horse battery staple'
