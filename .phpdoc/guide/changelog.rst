@@ -10,6 +10,13 @@ All available versions as well as further information about :doc:`requirements a
 can be found in the `Packagist repository <https://packagist.org/packages/sebastian-meyer/post-office>`_ and on the
 `GitHub releases page <https://github.com/sebastian-meyer/post-office/releases>`_.
 
+Unreleased
+==========
+
+**New Features**
+
+* Added a visibility switch to password input fields for easier password entry.
+
 v1.2.0
 ======
 

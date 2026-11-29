@@ -6,6 +6,8 @@ password and list memberships; domain and list managers administer accounts, ali
 and send-only addresses; global admins manage domains, TLS policies and the blacklist.
 
 The user guide lives in `.phpdoc/guide/` (built with `composer phpdoc:build`, published to GitHub Pages).
+When making changes, always add them to the changelog (`.phpdoc/guide/changelog.rst`) under the section "Unreleased";
+create it if it doesn't exist.
 
 ## Stack
 
@@ -57,6 +59,7 @@ If PHPMD complexity values don't change after edits, PDepend's cache is stale: `
   (`ADMIN_IDS`, `MAIL_HOSTNAME`, `DKIM_SELECTORS`, `DNS_RESOLVERS`, `MAILER_DSN`).
 - Translations: English and German (`translations/messages.{en,de}.yaml`, `validators.{en,de}.yaml`) with
   **camelCase keys**. Every user-visible string goes through `|trans`; always add both languages.
+- No changes on `main` branch. If the current branch is `main`, create a new one and switch to that.
 
 ## Frontend patterns
 
