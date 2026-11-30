@@ -7,7 +7,8 @@ updates:
     versioning-strategy: "increase-if-necessary"
     ignore:
       # Stay on Symfony 7.4 LTS. Dependabot doesn't respect Flex's "extra.symfony.require", so it would otherwise update
-      # single components to 8.x. Remove this when upgrading to Symfony 8.
+      # single components to 8.x. This only applies to the updated packages themselves, so indirectly required Symfony
+      # components are pinned via "conflict" in composer.json. Remove both when upgrading to Symfony 8.
       - dependency-name: "symfony/*"
         versions: [ ">=8.0" ]
     groups:

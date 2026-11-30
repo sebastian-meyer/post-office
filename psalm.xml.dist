@@ -29,6 +29,14 @@
                 <directory name="src/Entity"/>
             </errorLevel>
         </ClassMustBeFinal>
+        <!--
+            Auto-generated identifiers (see Trait\Identifiable) are set by Doctrine when persisting the entity.
+        -->
+        <PropertyNotSetInConstructor>
+            <errorLevel type="suppress">
+                <referencedProperty name="App\Entity\Trait\Identifiable::$id"/>
+            </errorLevel>
+        </PropertyNotSetInConstructor>
     </issueHandlers>
     <projectFiles>
         <directory name="src"/>
