@@ -17,6 +17,12 @@ Unreleased
 
 * Added a visibility switch to password input fields for easier password entry.
 
+**Bug Fixes**
+
+* Pinned all indirectly required Symfony components to version 7.4, because automated dependency updates could
+  otherwise install incompatible Symfony 8 components (``symfony/filesystem`` and ``symfony/type-info`` were already
+  affected and are downgraded to 7.4).
+
 v1.2.0
 ======
 
