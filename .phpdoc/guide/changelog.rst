@@ -10,18 +10,18 @@ All available versions as well as further information about :doc:`requirements a
 can be found in the `Packagist repository <https://packagist.org/packages/sebastian-meyer/post-office>`_ and on the
 `GitHub releases page <https://github.com/sebastian-meyer/post-office/releases>`_.
 
-Unreleased
+v1.2.1
 ==========
 
 **New Features**
 
 * Added a visibility switch to password input fields for easier password entry.
 
-**Bug Fixes**
+**Maintenance**
 
-* Pinned all indirectly required Symfony components to version 7.4, because automated dependency updates could
-  otherwise install incompatible Symfony 8 components (``symfony/filesystem`` and ``symfony/type-info`` were already
-  affected and are downgraded to 7.4).
+* Updated several `Symfony <https://symfony.com/>`_ components to their latest versions to ensure security.
+* Added ``composer phpunit:check`` to run the test suite.
+
 
 v1.2.0
 ======
