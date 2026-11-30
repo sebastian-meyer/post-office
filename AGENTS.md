@@ -33,7 +33,7 @@ All code must pass, and CI (`.github/workflows/`) enforces:
 
 | Tool | Command | Level |
 |---|---|---|
-| PHPUnit | `vendor/bin/phpunit` | all green |
+| PHPUnit | `ddev composer phpunit:check` | all green; needs the DDEV database (or `DATABASE_URL` in `.env.test.local`) |
 | PHPStan | `composer phpstan:check` | level 10 + strict rules, doctrine & symfony extensions |
 | Psalm | `composer psalm:check` | errorLevel 1, `findUnusedCode` |
 | PHPMD | `composer phpmd:check` | cleancode, codesize, design, naming |

@@ -86,7 +86,7 @@
         "phpstan/phpstan": "^2.3.7",
         "phpstan/phpstan-doctrine": ">=2.1.2",
         "phpstan/phpstan-strict-rules": ">=2.1.2",
-        "phpstan/phpstan-symfony": ">=2.1.1",
+        "phpstan/phpstan-symfony": ">=2.1.3",
         "phpunit/phpunit": "^13.4.8",
         "psalm/plugin-symfony": "^5.14.0",
         "squizlabs/php_codesniffer": "^4.0.4",
@@ -171,6 +171,10 @@
         "phpstan:check": [
             "@php vendor/bin/phpstan"
         ],
+        "phpunit:check": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/phpunit"
+        ],
         "psalm:check": [
             "@php vendor/bin/psalm"
         ],
@@ -186,6 +190,7 @@
         "phpdoc:build": "Builds the documentation from template files in .phpdoc/. If a custom configuration file 'phpdoc.xml' exists, it will be used instead of the default settings in 'phpdoc.dist.xml'.",
         "phpmd:check": "Runs a code check with PHP Mess Detector static code analyzer and reports problems. If a custom configuration file '.phpmd.xml' exists, it will be used instead of the default settings in '.phpmd.dist.xml'.",
         "phpstan:check": "Runs a code check with PHPStan static code analyzer and reports problems. If a custom configuration file 'phpstan.neon' exists, it will be used instead of the default settings in 'phpstan.dist.neon'.",
+        "phpunit:check": "Runs all unit and functional tests with PHPUnit and reports failures. The tests need a MariaDB database: run 'ddev composer phpunit:check' in DDEV, or set a DATABASE_URL with permission to create the test database in '.env.test.local'. If a custom configuration file 'phpunit.xml' exists, it will be used instead of the default settings in 'phpunit.dist.xml'.",
         "psalm:check": "Runs a code check with Psalm static code analyzer and reports problems. If a custom configuration file 'psalm.xml' exists, it will be used instead of the default settings in 'psalm.xml.dist'.",
         "psalm:check-security": "Runs a code check with Psalm static code analyzer and reports security issues. If a custom configuration file 'psalm.xml' exists, it will be used instead of the default settings in 'psalm.xml.dist'."
     },
