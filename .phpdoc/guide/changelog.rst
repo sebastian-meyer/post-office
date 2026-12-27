@@ -10,6 +10,15 @@ All available versions as well as further information about :doc:`requirements a
 can be found in the `Packagist repository <https://packagist.org/packages/sebastian-meyer/post-office>`_ and on the
 `GitHub releases page <https://github.com/sebastian-meyer/post-office/releases>`_.
 
+v1.2.2
+==========
+
+**Maintenance**
+
+* Improved the derivation of the key that encrypts the mail password in the session. Users who are logged in during the
+  upgrade have to enter their password again when sending an email.
+* Updated several `Symfony <https://symfony.com/>`_ components to their latest versions to ensure security.
+
 v1.2.1
 ==========
 
@@ -21,7 +30,6 @@ v1.2.1
 
 * Updated several `Symfony <https://symfony.com/>`_ components to their latest versions to ensure security.
 * Added ``composer phpunit:check`` to run the test suite.
-
 
 v1.2.0
 ======
