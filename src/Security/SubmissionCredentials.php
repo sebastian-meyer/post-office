@@ -110,8 +110,8 @@ final class SubmissionCredentials
      */
     private function getKey(): string
     {
-        // The application secret can have any length, while BLAKE2b keys must have 16 to 64 bytes.
-        return sodium_crypto_generichash($this->secret, self::KEY_CONTEXT, SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_KEYBYTES);
+        // HMAC accepts secrets of any length, and SHA-256 yields exactly the 32 bytes needed for XChaCha20-Poly1305.
+        return hash_hmac('sha256', self::KEY_CONTEXT, $this->secret, true);
     }
 
     /**
